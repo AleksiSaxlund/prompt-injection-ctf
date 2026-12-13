@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy – Prompt Injection CTF – Aleksi Saxlund</title>
+  <meta name="description" content="What data the Prompt Injection CTF sends where, and what is and isn't logged.">
+  <link rel="preload" href="../assets/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/ctf.css">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <script src="../js/header.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="site-title" href="https://aleksisaxlund.com/" aria-label="Aleksi Saxlund, portfolio home">A</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../">Game</a></li>
+          <li><a href="./" aria-current="page">Privacy</a></li>
+          <li><a href="https://aleksisaxlund.com/" rel="noopener noreferrer">Portfolio</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container" tabindex="-1">
+    <article>
+      <header class="article-header">
+        <p class="label">Prompt injection CTF</p>
+        <h1>Privacy</h1>
+        <p class="standfirst">What happens to the messages you send in the game.</p>
+      </header>
+
+      <div class="prose">
+        <!-- DRAFT: review and complete once the backend data flows are final. -->
+        <h2>What gets sent where</h2>
+        <p>
+          Messages you type in the chat are sent to this site's backend and forwarded
+          to a third-party AI service to generate a reply. Don't enter personal data.
+        </p>
+
+        <h2>Logging</h2>
+        <p>Chat messages are not logged.</p>
+
+        <h2>Bot protection</h2>
+        <p>TODO: Cloudflare Turnstile details.</p>
+
+        <h2>Contact</h2>
+        <p>TODO</p>
+      </div>
+    </article>
+
+    <a class="back-link" href="../">← Back to the game</a>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="meta">© 2026 Aleksi Saxlund · <a href="./">Privacy</a></p>
+      <p class="meta">Set in Newsreader &amp; IBM Plex Mono</p>
+    </div>
+  </footer>
+</body>
+</html>

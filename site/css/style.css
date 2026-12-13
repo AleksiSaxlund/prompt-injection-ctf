@@ -1,0 +1,870 @@
+/* ==========================================================================
+   Portfolio site – all styles
+   Editorial look: type, spacing, hairline rules and a single accent color.
+   Mobile first: base styles target narrow screens, media queries widen.
+   ========================================================================== */
+
+/* --- Fonts (self-hosted, Latin subset; licenses in assets/fonts/) -------- */
+
+@font-face {
+  font-family: "Newsreader";
+  src: url("../assets/fonts/newsreader-normal.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Newsreader";
+  src: url("../assets/fonts/newsreader-italic.woff2") format("woff2");
+  font-weight: 400 500;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("../assets/fonts/plex-mono-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("../assets/fonts/plex-mono-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* --- Design tokens ------------------------------------------------------- */
+
+:root {
+  color-scheme: light dark;
+
+  /* Colors: light theme (all text pairs ≥ 4.5:1 contrast) */
+  --color-bg: #f6f2ea;       /* paper */
+  --color-surface: #ece5d8;  /* code blocks, subtle fills */
+  --color-text: #1b1a17;     /* ink */
+  --color-muted: #675f53;
+  --color-rule: #d6ccbb;     /* hairlines, decorative only */
+  --color-accent: #ad3a12;   /* vermilion */
+
+  /* Fonts */
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  /* Type scale (fluid between ~360px and ~1200px viewports) */
+  --text-sm: 0.8125rem;
+  --text-base: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --text-lg: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --text-xl: clamp(1.5rem, 1.25rem + 1.1vw, 2rem);
+  --text-display: clamp(2.25rem, 1.4rem + 4vw, 4.25rem);
+
+  /* Layout */
+  --page-width: 64rem;
+  --measure: 38rem;          /* ~66 characters of body text */
+  --gutter: clamp(1.25rem, 0.75rem + 2.5vw, 3rem);
+  --space: 1rem;
+
+  /* Motion (disabled for prefers-reduced-motion, see the Motion section) */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 180ms;
+  --dur-rise: 450ms;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #161411;
+    --color-surface: #221f1b;
+    --color-text: #ebe4d6;
+    --color-muted: #a39887;
+    --color-rule: #3b362f;
+    --color-accent: #ee8459;
+  }
+}
+
+/* --- Base ---------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: 5.5rem;   /* keeps headings clear of the sticky top bar */
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 500;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-color: var(--color-accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition:
+    color var(--dur-fast) ease,
+    text-decoration-color var(--dur-fast) ease,
+    text-decoration-thickness var(--dur-fast) ease;
+}
+
+@media (hover: hover) {
+  a:hover {
+    color: var(--color-accent);
+    text-decoration-thickness: 2px;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 1px;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-bg);
+}
+
+code,
+pre,
+kbd {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+}
+
+:not(pre) > code {
+  padding: 0.1em 0.3em;
+  background: var(--color-surface);
+  border-radius: 2px;
+}
+
+pre {
+  overflow-x: auto;
+  padding: var(--space) 1.25rem;
+  background: var(--color-surface);
+  line-height: 1.5;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--color-rule);
+  margin: calc(var(--space) * 3) 0;
+}
+
+/* Small mono text: dates, numbers, labels */
+.meta,
+.label {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+  color: var(--color-muted);
+}
+
+.label {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* Skip link: hidden until focused with the keyboard */
+.skip-link {
+  position: absolute;
+  left: var(--gutter);
+  top: -4rem;
+  z-index: 10;
+  padding: 0.5rem 0.75rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  background: var(--color-text);
+  color: var(--color-bg);
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: var(--space);
+}
+
+/* --- Page frame ---------------------------------------------------------- */
+
+.container {
+  width: 100%;
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.site-header .container {
+  display: flex;
+  flex-wrap: wrap;              /* fallback for very narrow screens */
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.875rem;
+  padding-bottom: 0.875rem;
+  transition: padding 200ms var(--ease-out);
+}
+
+/* Scrolled down: slimmer bar and logo (class toggled by js/header.js) */
+.site-header.is-scrolled .container {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.site-header.is-scrolled .site-title {
+  width: 1.875rem;
+  height: 1.875rem;
+  font-size: 1.25rem;
+}
+
+/* Top bar stays visible while scrolling; solid so text doesn't show through */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-rule);
+}
+
+/* Logo mark: accent square with an "A", follows the light/dark palette */
+.site-title {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding-top: 0.1em;        /* optical centering for the serif cap */
+  border-radius: 3px;
+  background: var(--color-accent);
+  color: var(--color-bg);
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  transition:
+    background-color var(--dur-fast) ease,
+    transform var(--dur-fast) var(--ease-out),
+    width 200ms var(--ease-out),
+    height 200ms var(--ease-out),
+    font-size 200ms var(--ease-out);
+}
+
+@media (hover: hover) {
+  .site-title:hover {
+    background: var(--color-text);
+    color: var(--color-bg);
+    transform: translateY(-1px);
+  }
+}
+
+.site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav a {
+  display: inline-block;
+  padding: 0.5rem 0;            /* taller tap target on phones */
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  background-image: linear-gradient(var(--color-accent), var(--color-accent));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 2px;
+  transition:
+    color var(--dur-fast) ease,
+    background-size var(--dur-fast) var(--ease-out);
+}
+
+.site-nav li:first-child {
+  display: none;
+}
+
+.site-nav a:focus-visible,
+.site-nav a[aria-current] {
+  background-size: 100% 2px;
+}
+
+@media (hover: hover) {
+  .site-nav a:hover {
+    background-size: 100% 2px;
+  }
+}
+
+main.container {
+  padding-top: clamp(2.5rem, 1.5rem + 5vw, 6rem);
+  padding-bottom: clamp(3rem, 2rem + 5vw, 6rem);
+}
+
+/* Elements with tabindex="-1" (<main>, and sections that in-page links move
+   focus to, see js/header.js) receive focus only from links, never from Tab,
+   so they don't need a focus outline */
+[tabindex="-1"]:focus,
+[tabindex="-1"]:focus-visible {
+  outline: none;
+}
+
+.site-footer .container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  padding-top: 1.25rem;
+  padding-bottom: 2rem;
+}
+
+.site-footer {
+  border-top: 1px solid var(--color-rule);
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+/* --- Landing page -------------------------------------------------------- */
+
+.intro {
+  margin-bottom: clamp(2rem, 1.5rem + 3vw, 4rem);
+}
+
+.intro h1 {
+  margin: 0;
+  font-size: var(--text-display);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+/* Sections: label + content; label moves to a side column on wide screens */
+.section {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-text);
+}
+
+.section + .section {
+  margin-top: clamp(3rem, 2rem + 4vw, 5rem);
+}
+
+.section-label {
+  margin: 0 0 1.5rem;
+}
+
+/* Numbered entry list (projects) */
+.entry-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: entry;
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: 2.75rem 1fr;
+  padding: 1.25rem 0;
+  counter-increment: entry;
+}
+
+.entry + .entry {
+  border-top: 1px solid var(--color-rule);
+}
+
+.entry:first-child {
+  padding-top: 0;
+}
+
+.entry::before {
+  content: counter(entry, decimal-leading-zero);
+  grid-row: 1 / span 3;
+  padding-top: 0.55em;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-accent);
+}
+
+.entry > * {
+  grid-column: 2;
+}
+
+.entry-title {
+  margin: 0;
+  font-size: var(--text-xl);
+  letter-spacing: -0.01em;
+}
+
+.entry-title a {
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .entry-title a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+  }
+}
+
+.entry p {
+  max-width: var(--measure);
+  margin: 0.35rem 0 0;
+}
+
+.entry .meta {
+  margin-top: 0.5rem;
+}
+
+.entry .entry-subtitle {
+  margin-top: 0.15rem;
+  color: var(--color-muted);
+}
+
+/* About: short prose followed by a list of facts */
+.about .prose p:last-child {
+  margin-bottom: 0;
+}
+
+.facts {
+  margin: 2rem 0 0;
+  border-top: 1px solid var(--color-rule);
+}
+
+.facts div {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.facts dt {
+  margin-bottom: 0.15rem;
+}
+
+.facts dd {
+  margin: 0;
+}
+
+/* Education timeline: years + degree, newest first */
+.timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline > li {
+  padding: 1.25rem 0;
+}
+
+.timeline > li:first-child {
+  padding-top: 0;
+}
+
+.timeline > li + li {
+  border-top: 1px solid var(--color-rule);
+}
+
+.timeline > li > .meta {
+  margin: 0 0 0.25rem;
+}
+
+.timeline h3 {
+  margin: 0;
+  font-size: var(--text-xl);
+  letter-spacing: -0.01em;
+}
+
+.timeline p {
+  max-width: var(--measure);
+  margin: 0.35rem 0 0;
+}
+
+.timeline .timeline-place {
+  margin-top: 0.15rem;
+  color: var(--color-muted);
+}
+
+/* Sub-entries inside a timeline entry (exchange, summer school) */
+.timeline-sub {
+  margin: 1.25rem 0 0;
+  padding: 0 0 0 1.25rem;
+  list-style: none;
+  border-left: 1px solid var(--color-rule);
+}
+
+.timeline-sub li + li {
+  margin-top: 1.25rem;
+}
+
+.timeline .timeline-sub .meta {
+  margin: 0 0 0.2rem;
+}
+
+.timeline-sub .sub-kind {
+  color: var(--color-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.timeline-sub h4 {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.timeline div .meta {
+  margin-top: 0.6rem;
+}
+
+/* Contact list: one line per channel, label + bare link */
+.contact-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-lg);
+}
+
+.contact-list li {
+  display: grid;
+  grid-template-columns: 6rem 1fr;
+  column-gap: 0.75rem;
+}
+
+.contact-list li + li {
+  margin-top: 0.35rem;
+}
+
+.contact-list a {
+  overflow-wrap: anywhere;
+}
+
+.contact-kind {
+  color: var(--color-muted);
+}
+
+/* --- Page header (404) ------------------------------------------------- */
+
+.page-header {
+  margin-bottom: clamp(2rem, 1.5rem + 3vw, 4rem);
+}
+
+.page-header h1 {
+  margin: 0.5rem 0 0;
+  font-size: var(--text-display);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+.page-header p:not(.label) {
+  max-width: var(--measure);
+  margin: 1rem 0 0;
+  font-size: var(--text-lg);
+  color: var(--color-muted);
+}
+
+/* --- Articles (project pages) -------------------------------------------- */
+
+.article-header {
+  max-width: 48rem;
+  margin-bottom: clamp(2rem, 1.5rem + 3vw, 3.5rem);
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.article-header h1 {
+  margin: 0.5rem 0 0.75rem;
+  font-size: var(--text-display);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+.article-header .standfirst {
+  margin: 0 0 1rem;
+  font-size: var(--text-lg);
+  line-height: 1.5;
+  color: var(--color-muted);
+}
+
+.article-header .meta {
+  margin: 0;
+}
+
+.article-header .meta + .meta {
+  margin-top: 0.25rem;
+}
+
+.prose {
+  max-width: var(--measure);
+}
+
+.prose h2 {
+  margin: 2.5em 0 0.5em;
+  font-size: var(--text-xl);
+  letter-spacing: -0.01em;
+}
+
+.prose h3 {
+  margin: 2em 0 0.4em;
+  font-size: var(--text-lg);
+}
+
+.prose p,
+.prose ul,
+.prose ol {
+  margin: 0 0 1.1em;
+}
+
+.prose li + li {
+  margin-top: 0.3em;
+}
+
+.prose blockquote {
+  margin: 1.5em 0;
+  padding-left: 1.25rem;
+  border-left: 2px solid var(--color-accent);
+  font-style: italic;
+}
+
+.prose figure {
+  margin: 2em 0;
+}
+
+.prose figcaption {
+  margin-top: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+.prose pre {
+  margin: 1.5em 0;
+}
+
+.back-link {
+  display: inline-block;
+  margin-top: 3rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+}
+
+/* --- Motion ------------------------------------------------------------- */
+/* Hover-only effects sit in @media (hover: hover): touch screens keep the
+   "hover" on the last tapped element, which would leave stray underlines. */
+/* Small, once-only movement. Everything here is switched off for visitors
+   who ask for reduced motion (see the media query at the end). */
+
+/* Project entries: number nudges right, an arrow slides in after the title */
+.entry::before {
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.entry:has(.entry-title a:focus-visible)::before {
+  transform: translateX(3px);
+}
+
+@media (hover: hover) {
+  .entry:has(.entry-title a:hover)::before {
+    transform: translateX(3px);
+  }
+}
+
+.entry-title a::after {
+  content: "→";
+  content: "→" / "";          /* decorative: hidden from screen readers */
+  display: inline-block;      /* keeps the link underline off the arrow */
+  margin-left: 0.35em;
+  color: var(--color-accent);
+  opacity: 0;
+  transform: translateX(-4px);
+  transition:
+    opacity var(--dur-fast) ease,
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.entry-title a:focus-visible::after {
+  opacity: 1;
+  transform: none;
+}
+
+@media (hover: hover) {
+  .entry-title a:hover::after {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Back link nudges toward where it goes */
+.back-link {
+  transition:
+    color var(--dur-fast) ease,
+    text-decoration-thickness var(--dur-fast) ease,
+    transform var(--dur-fast) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .back-link:hover {
+    transform: translateX(-3px);
+  }
+}
+
+/* Gentle load-in: content fades up once, sections slightly staggered */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+main > section,
+.page-header,
+.article-header,
+article > .prose {
+  animation: rise var(--dur-rise) var(--ease-out) both;
+}
+
+main > section:nth-of-type(2),
+article > .prose {
+  animation-delay: 70ms;
+}
+
+main > section:nth-of-type(3) {
+  animation-delay: 140ms;
+}
+
+main > section:nth-of-type(4) {
+  animation-delay: 210ms;
+}
+
+main > section:nth-of-type(n + 5) {
+  animation-delay: 280ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .site-title:hover,
+  .back-link:hover,
+  .entry:has(.entry-title a:hover)::before,
+  .entry:has(.entry-title a:focus-visible)::before,
+  .entry-title a::after {
+    transform: none;
+  }
+}
+
+/* --- Wider screens ------------------------------------------------------- */
+
+@media (min-width: 40rem) {
+  .site-header .container {
+    gap: 0.5rem 1.5rem;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+
+  .site-nav ul {
+    gap: 0.25rem 1.25rem;
+  }
+
+  .site-nav li:first-child {
+    display: list-item;
+  }
+
+  .site-nav a {
+    padding: 0.25rem 0;
+    font-size: var(--text-sm);
+    letter-spacing: 0.08em;
+  }
+
+  .facts div {
+    display: grid;
+    grid-template-columns: 9rem 1fr;
+    column-gap: 1rem;
+  }
+
+  .facts dt {
+    padding-top: 0.3em;
+    margin: 0;
+  }
+
+  .timeline > li {
+    display: grid;
+    grid-template-columns: 9rem 1fr;
+    column-gap: 1rem;
+  }
+
+  .timeline > li > .meta {
+    margin: 0;
+    padding-top: 0.65em;
+  }
+}
+
+@media (min-width: 56rem) {
+  .section {
+    display: grid;
+    grid-template-columns: 12rem 1fr;
+    column-gap: 2rem;
+  }
+
+  .section-label {
+    margin: 0;
+    padding-top: 0.55em;
+  }
+
+  .section > :not(.section-label) {
+    grid-column: 2;
+  }
+
+  .entry {
+    grid-template-columns: 3.5rem 1fr;
+  }
+}

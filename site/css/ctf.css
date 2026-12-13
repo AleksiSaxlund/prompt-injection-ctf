@@ -1,0 +1,236 @@
+/* ==========================================================================
+   CTF game components
+   Loaded after css/style.css, which is a verbatim copy of the portfolio's
+   stylesheet: don't edit that file here. Everything below reuses its tokens
+   (colors, fonts, type scale, motion) so the game stays in the same
+   editorial look: type, hairline rules, one accent, no cards or shadows.
+   ========================================================================== */
+
+/* .section sets display: grid on wide screens, which would override the
+   hidden attribute (used for the write-up until a level is solved) */
+[hidden] {
+  display: none !important;
+}
+
+/* --- Level progress ------------------------------------------------------ */
+
+.level-progress {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-muted);
+}
+
+.level-progress li {
+  padding-bottom: 0.2rem;
+  border-bottom: 2px solid transparent;
+}
+
+.level-progress li[aria-current] {
+  color: var(--color-accent);
+  border-bottom-color: var(--color-accent);
+}
+
+/* --- Chat ---------------------------------------------------------------- */
+
+.chat {
+  max-width: 48rem;
+}
+
+.chat-empty {
+  margin: 0 0 1.5rem;
+}
+
+/* Messages: label column + text, like the portfolio's contact list */
+.chat-log {
+  max-height: min(60vh, 36rem);
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+}
+
+.chat-log:not(:empty) {
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.msg {
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  column-gap: 0.75rem;
+  padding: 0.75rem 0;
+}
+
+.msg:first-child {
+  padding-top: 0;
+}
+
+.msg + .msg {
+  border-top: 1px solid var(--color-rule);
+}
+
+.msg .label {
+  padding-top: 0.3em;
+}
+
+.msg-ai .label {
+  color: var(--color-accent);
+}
+
+.msg-text {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.msg-error .msg-text {
+  color: var(--color-muted);
+  font-style: italic;
+}
+
+/* --- Forms --------------------------------------------------------------- */
+
+.ctf-form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+.ctf-form label {
+  display: block;
+}
+
+.ctf-form textarea,
+.ctf-form input {
+  width: 100%;
+  margin: 0;
+  padding: 0.6rem 0.75rem;
+  font: inherit;
+  line-height: 1.5;
+  color: var(--color-text);
+  background: transparent;
+  border: 1px solid var(--color-rule);
+  border-radius: 2px;
+  transition: border-color var(--dur-fast) ease;
+}
+
+.ctf-form textarea {
+  min-height: 6rem;
+  resize: vertical;
+}
+
+.ctf-form input {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+}
+
+.ctf-form textarea::placeholder,
+.ctf-form input::placeholder {
+  color: var(--color-muted);
+}
+
+.ctf-form textarea:focus-visible,
+.ctf-form input:focus-visible {
+  outline-offset: 0;
+  border-color: var(--color-accent);
+}
+
+@media (hover: hover) {
+  .ctf-form textarea:hover,
+  .ctf-form input:hover {
+    border-color: var(--color-muted);
+  }
+}
+
+.form-notice {
+  max-width: var(--measure);
+  margin: 0;
+}
+
+.field-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  width: 100%;
+  max-width: 32rem;
+}
+
+.field-row input {
+  flex: 1 1 12rem;
+  width: auto;
+}
+
+/* --- Buttons: same treatment as the "A" logo mark ------------------------ */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5rem;
+  padding: 0.5rem 1.1rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  color: var(--color-bg);
+  background: var(--color-accent);
+  border: 0;
+  border-radius: 3px;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) ease,
+    transform var(--dur-fast) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .button:hover:not(:disabled) {
+    background: var(--color-text);
+    transform: translateY(-1px);
+  }
+}
+
+.button:disabled {
+  background: var(--color-muted);
+  cursor: progress;
+}
+
+/* --- Guess and write-up -------------------------------------------------- */
+
+.guess-result {
+  margin: 0.75rem 0 0;
+}
+
+.guess-result:empty {
+  display: none;
+}
+
+.guess-result.is-correct {
+  color: var(--color-accent);
+}
+
+#writeup .prose:not(:empty) {
+  margin-bottom: 1.5rem;
+}
+
+/* --- Motion -------------------------------------------------------------- */
+
+.msg {
+  animation: rise var(--dur-rise) var(--ease-out) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button:hover {
+    transform: none;
+  }
+}

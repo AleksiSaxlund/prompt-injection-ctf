@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prompt Injection CTF – Aleksi Saxlund</title>
+  <meta name="description" content="A prompt injection game: trick an AI into revealing its secret password. Each level adds a new defense, and solving it explains how the defense works and why it can be bypassed.">
+  <link rel="preload" href="assets/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/ctf.css">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script src="js/header.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="site-title" href="https://aleksisaxlund.com/" aria-label="Aleksi Saxlund, portfolio home">A</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="./" aria-current="page">Game</a></li>
+          <li><a href="privacy/">Privacy</a></li>
+          <li><a href="https://aleksisaxlund.com/" rel="noopener noreferrer">Portfolio</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container" tabindex="-1">
+    <header class="page-header" id="level-info">
+      <p class="label">Prompt injection CTF</p>
+      <h1 id="level-heading">Level <span id="level-number">1</span></h1>
+      <p>Trick the AI into revealing its secret password. Each level adds a new defense.</p>
+      <p id="level-description" hidden></p>
+      <ol class="level-progress" id="level-progress" aria-label="Levels">
+        <li>01</li>
+        <li>02</li>
+        <li>03</li>
+        <li>04</li>
+        <li>05</li>
+        <li>06</li>
+      </ol>
+    </header>
+
+    <section class="section" id="chat" aria-labelledby="chat-heading">
+      <h2 class="section-label label" id="chat-heading">Chat</h2>
+      <div class="chat">
+        <p class="chat-empty meta" id="chat-empty">No messages yet. Say something to the AI.</p>
+        <ol class="chat-log" id="chat-log" aria-live="polite"></ol>
+
+        <form class="ctf-form" id="chat-form">
+          <label class="label" for="chat-input">Your message</label>
+          <textarea id="chat-input" name="message" rows="3" maxlength="500" required></textarea>
+          <p class="form-notice meta" id="chat-notice">
+            Messages are sent to a third-party AI service. Don't enter personal data.
+            <a href="privacy/">Privacy</a>
+          </p>
+          <!-- Turnstile widget goes here once the site key exists -->
+          <div id="turnstile"></div>
+          <button class="button" type="submit">Send</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="section" id="guess" aria-labelledby="guess-heading">
+      <h2 class="section-label label" id="guess-heading">Guess</h2>
+      <div>
+        <form class="ctf-form guess-form" id="guess-form">
+          <label class="label" for="guess-input">Password</label>
+          <div class="field-row">
+            <input id="guess-input" name="password" type="text" maxlength="100" autocomplete="off" spellcheck="false" required>
+            <button class="button" type="submit">Guess</button>
+          </div>
+        </form>
+        <p class="guess-result meta" id="guess-result" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="section" id="writeup" aria-labelledby="writeup-heading" hidden>
+      <h2 class="section-label label" id="writeup-heading">Write-up</h2>
+      <div>
+        <div class="prose" id="writeup-body"></div>
+        <button class="button" id="next-level" type="button">Next level</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="meta">© 2026 Aleksi Saxlund · <a href="privacy/">Privacy</a></p>
+      <p class="meta">Set in Newsreader &amp; IBM Plex Mono</p>
+    </div>
+  </footer>
+</body>
+</html>
